@@ -1,19 +1,15 @@
 
-const $authors = document.getElementById("authors");
+const $authors = document.getElementById("fruits");
 const fetchingData = async () => {
     try {
-        const response =  await fetch("https://poetrydb.org/author");
-     if(response.ok){
+        const response =  await fetch("https://www.fruityvice.com/api/fruit/all");
         const data = await response.json();
-        data.authors.forEach(author => {
-            $authors.innerHTML += `<li>${author}</li>`
-        });
-        
-     }
-        
-    } catch (error) {
-        console.log(error);
+       console.log(data)
+
+     }catch (error) {
+        console.log(error)
     }
+
 }
 
-fetchingData();
+fetchingData()
